@@ -92,4 +92,4 @@ The datasets may contain demographic biases. The validation checks help prevent 
 
 ## Video Demonstration
 
-YouTube: [Insert video link]
+YouTube: https://youtu.be/B3Xs5jHIBb4
