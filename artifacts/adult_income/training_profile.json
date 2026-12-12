@@ -1,0 +1,85 @@
+{
+  "rows": 39024,
+  "target_counts": {
+    "0": 29683,
+    "1": 9341
+  },
+  "missing": {
+    "occupation": 2260,
+    "workclass": 2253,
+    "native-country": 694,
+    "education": 0,
+    "fnlwgt": 0,
+    "age": 0,
+    "marital-status": 0,
+    "education-num": 0,
+    "race": 0,
+    "relationship": 0,
+    "sex": 0,
+    "capital-gain": 0,
+    "capital-loss": 0,
+    "hours-per-week": 0
+  },
+  "numeric_summary": {
+    "age": {
+      "count": 39024.0,
+      "mean": 38.66,
+      "std": 13.7,
+      "min": 17.0,
+      "25%": 28.0,
+      "50%": 37.0,
+      "75%": 48.0,
+      "max": 90.0
+    },
+    "fnlwgt": {
+      "count": 39024.0,
+      "mean": 189615.61,
+      "std": 105359.5,
+      "min": 13492.0,
+      "25%": 117674.0,
+      "50%": 178272.0,
+      "75%": 237523.5,
+      "max": 1490400.0
+    },
+    "education-num": {
+      "count": 39024.0,
+      "mean": 10.08,
+      "std": 2.57,
+      "min": 1.0,
+      "25%": 9.0,
+      "50%": 10.0,
+      "75%": 12.0,
+      "max": 16.0
+    },
+    "capital-gain": {
+      "count": 39024.0,
+      "mean": 1090.56,
+      "std": 7503.31,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 99999.0
+    },
+    "capital-loss": {
+      "count": 39024.0,
+      "mean": 86.13,
+      "std": 399.93,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 4356.0
+    },
+    "hours-per-week": {
+      "count": 39024.0,
+      "mean": 40.42,
+      "std": 12.38,
+      "min": 1.0,
+      "25%": 40.0,
+      "50%": 40.0,
+      "75%": 45.0,
+      "max": 99.0
+    }
+  }
+}

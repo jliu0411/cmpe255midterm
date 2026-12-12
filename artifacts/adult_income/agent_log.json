@@ -1,0 +1,429 @@
+[
+  {
+    "agent": "supervisor",
+    "evidence": {
+      "dataset": "adult_income",
+      "primary_metric": "f1",
+      "seed": 42
+    },
+    "action": "run",
+    "rationale": "The evidence shows a valid training-only dataset analysis configured with a predefined f1 selection metric and a specified random seed, fulfilling all requirements for workflow execution."
+  },
+  {
+    "agent": "loading",
+    "evidence": {
+      "dataset": "adult_income"
+    },
+    "action": "load",
+    "rationale": "The dataset 'adult_income' is provided as approved evidence, and the instructions require loading and splitting the data while following preprocessing steps like deduplication and stratification."
+  },
+  {
+    "agent": "eda",
+    "evidence": {
+      "training_rows": 39024
+    },
+    "action": "profile",
+    "rationale": "The training data contains 39024 rows, which is sufficient to proceed with profiling missingness, target balance, and numerical summaries."
+  },
+  {
+    "agent": "preprocessing",
+    "evidence": {
+      "rows": 39024,
+      "target_counts": {
+        "0": 29683,
+        "1": 9341
+      },
+      "missing": {
+        "occupation": 2260,
+        "workclass": 2253,
+        "native-country": 694,
+        "education": 0,
+        "fnlwgt": 0,
+        "age": 0,
+        "marital-status": 0,
+        "education-num": 0,
+        "race": 0,
+        "relationship": 0,
+        "sex": 0,
+        "capital-gain": 0,
+        "capital-loss": 0,
+        "hours-per-week": 0
+      },
+      "numeric_summary": {
+        "age": {
+          "count": 39024.0,
+          "mean": 38.66,
+          "std": 13.7,
+          "min": 17.0,
+          "25%": 28.0,
+          "50%": 37.0,
+          "75%": 48.0,
+          "max": 90.0
+        },
+        "fnlwgt": {
+          "count": 39024.0,
+          "mean": 189615.61,
+          "std": 105359.5,
+          "min": 13492.0,
+          "25%": 117674.0,
+          "50%": 178272.0,
+          "75%": 237523.5,
+          "max": 1490400.0
+        },
+        "education-num": {
+          "count": 39024.0,
+          "mean": 10.08,
+          "std": 2.57,
+          "min": 1.0,
+          "25%": 9.0,
+          "50%": 10.0,
+          "75%": 12.0,
+          "max": 16.0
+        },
+        "capital-gain": {
+          "count": 39024.0,
+          "mean": 1090.56,
+          "std": 7503.31,
+          "min": 0.0,
+          "25%": 0.0,
+          "50%": 0.0,
+          "75%": 0.0,
+          "max": 99999.0
+        },
+        "capital-loss": {
+          "count": 39024.0,
+          "mean": 86.13,
+          "std": 399.93,
+          "min": 0.0,
+          "25%": 0.0,
+          "50%": 0.0,
+          "75%": 0.0,
+          "max": 4356.0
+        },
+        "hours-per-week": {
+          "count": 39024.0,
+          "mean": 40.42,
+          "std": 12.38,
+          "min": 1.0,
+          "25%": 40.0,
+          "50%": 40.0,
+          "75%": 45.0,
+          "max": 99.0
+        }
+      }
+    },
+    "action": "standard",
+    "rationale": "The dataset contains missing values in categorical columns (occupation, workclass, native-country) that require imputation, and both numeric and categorical features that should be preprocessed using a ColumnTransformer with median imputation and scaling for numerical features, and most-frequent imputation and one-hot encoding for categorical features within a Pipeline."
+  },
+  {
+    "agent": "modeling",
+    "evidence": {
+      "training_profile": {
+        "rows": 39024,
+        "target_counts": {
+          "0": 29683,
+          "1": 9341
+        },
+        "missing": {
+          "occupation": 2260,
+          "workclass": 2253,
+          "native-country": 694,
+          "education": 0,
+          "fnlwgt": 0,
+          "age": 0,
+          "marital-status": 0,
+          "education-num": 0,
+          "race": 0,
+          "relationship": 0,
+          "sex": 0,
+          "capital-gain": 0,
+          "capital-loss": 0,
+          "hours-per-week": 0
+        },
+        "numeric_summary": {
+          "age": {
+            "count": 39024.0,
+            "mean": 38.66,
+            "std": 13.7,
+            "min": 17.0,
+            "25%": 28.0,
+            "50%": 37.0,
+            "75%": 48.0,
+            "max": 90.0
+          },
+          "fnlwgt": {
+            "count": 39024.0,
+            "mean": 189615.61,
+            "std": 105359.5,
+            "min": 13492.0,
+            "25%": 117674.0,
+            "50%": 178272.0,
+            "75%": 237523.5,
+            "max": 1490400.0
+          },
+          "education-num": {
+            "count": 39024.0,
+            "mean": 10.08,
+            "std": 2.57,
+            "min": 1.0,
+            "25%": 9.0,
+            "50%": 10.0,
+            "75%": 12.0,
+            "max": 16.0
+          },
+          "capital-gain": {
+            "count": 39024.0,
+            "mean": 1090.56,
+            "std": 7503.31,
+            "min": 0.0,
+            "25%": 0.0,
+            "50%": 0.0,
+            "75%": 0.0,
+            "max": 99999.0
+          },
+          "capital-loss": {
+            "count": 39024.0,
+            "mean": 86.13,
+            "std": 399.93,
+            "min": 0.0,
+            "25%": 0.0,
+            "50%": 0.0,
+            "75%": 0.0,
+            "max": 4356.0
+          },
+          "hours-per-week": {
+            "count": 39024.0,
+            "mean": 40.42,
+            "std": 12.38,
+            "min": 1.0,
+            "25%": 40.0,
+            "50%": 40.0,
+            "75%": 45.0,
+            "max": 99.0
+          }
+        }
+      },
+      "selection_metric": "f1",
+      "cv_folds": 5
+    },
+    "action": "extended",
+    "rationale": "The training set is reasonably large with 39,024 rows and some missing values in categorical columns. Using the extended model set including decision tree allows for better exploration of non-linear relationships alongside dummy, logistic regression, and random forest models."
+  },
+  {
+    "agent": "validation",
+    "evidence": {
+      "checks": {
+        "row_disjoint": true,
+        "feature_disjoint": true,
+        "stratified": true,
+        "pipeline": true,
+        "baseline": true,
+        "approved_features": true,
+        "selection_training_only": true,
+        "holdout_not_evaluated": true,
+        "all_metrics": true
+      },
+      "cv": [
+        {
+          "model": "random_forest",
+          "accuracy": 0.8628793624452513,
+          "balanced_accuracy": 0.7737704249124466,
+          "precision": 0.7744143936010837,
+          "recall": 0.6028250286713343,
+          "f1": 0.6778539365702534,
+          "roc_auc": 0.9162204604669627,
+          "average_precision": 0.8004709100124894,
+          "accuracy_std": 0.0024065243211832833,
+          "balanced_accuracy_std": 0.00511658516610106,
+          "precision_std": 0.006920355892303381,
+          "recall_std": 0.011240239748107025,
+          "f1_std": 0.007386500569439072,
+          "roc_auc_std": 0.004134514916909553,
+          "average_precision_std": 0.008884722950477836
+        },
+        {
+          "model": "logistic",
+          "accuracy": 0.8518093252659404,
+          "balanced_accuracy": 0.7650999027166933,
+          "precision": 0.733140392679014,
+          "recall": 0.5987575946096746,
+          "f1": 0.6591100208730313,
+          "roc_auc": 0.9059493156957604,
+          "average_precision": 0.7653547435446602,
+          "accuracy_std": 0.00418926063664938,
+          "balanced_accuracy_std": 0.00806329035444537,
+          "precision_std": 0.007566450147001083,
+          "recall_std": 0.015733526452339736,
+          "f1_std": 0.012126323245203753,
+          "roc_auc_std": 0.004553074064037544,
+          "average_precision_std": 0.009340883067616145
+        },
+        {
+          "model": "decision_tree",
+          "accuracy": 0.8535773438349098,
+          "balanced_accuracy": 0.7393746343784942,
+          "precision": 0.7977819905859327,
+          "recall": 0.5202880767349164,
+          "f1": 0.6297592878180452,
+          "roc_auc": 0.8942472025873938,
+          "average_precision": 0.7261183984937489,
+          "accuracy_std": 0.0020416910431199425,
+          "balanced_accuracy_std": 0.0034092395385073387,
+          "precision_std": 0.009499011347122612,
+          "recall_std": 0.00752739134894139,
+          "f1_std": 0.005640231134902117,
+          "roc_auc_std": 0.00263884498056785,
+          "average_precision_std": 0.006678453133484951
+        },
+        {
+          "model": "dummy",
+          "accuracy": 0.7606344813727484,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.23936551862725172,
+          "accuracy_std": 4.9624817287476056e-05,
+          "balanced_accuracy_std": 0.0,
+          "precision_std": 0.0,
+          "recall_std": 0.0,
+          "f1_std": 0.0,
+          "roc_auc_std": 0.0,
+          "average_precision_std": 4.962481728746551e-05
+        }
+      ],
+      "winner": "random_forest"
+    },
+    "action": "approve",
+    "rationale": "All audit checks passed successfully with valid baselines, pipelines, proper data splitting, and no hold-out evaluation prior to model freeze."
+  },
+  {
+    "agent": "evaluation",
+    "evidence": {
+      "winner": "random_forest",
+      "audit": {
+        "row_disjoint": true,
+        "feature_disjoint": true,
+        "stratified": true,
+        "pipeline": true,
+        "baseline": true,
+        "approved_features": true,
+        "selection_training_only": true,
+        "holdout_not_evaluated": true,
+        "all_metrics": true
+      },
+      "frozen": {
+        "random_forest": "cd97e467f35d9457af57e9fd69f01b0ef227bd0f6dab208492ab045fd1b5b5cd",
+        "dummy": "75879de739dae2886d534b627d593ff278910eef031bb01e560d3e279717e547"
+      }
+    },
+    "action": "evaluate",
+    "rationale": "All audit checks passed, the holdout has not been evaluated yet, and the models are frozen."
+  },
+  {
+    "agent": "reporting",
+    "evidence": {
+      "winner": "random_forest",
+      "cv": [
+        {
+          "model": "random_forest",
+          "accuracy": 0.8628793624452513,
+          "balanced_accuracy": 0.7737704249124466,
+          "precision": 0.7744143936010837,
+          "recall": 0.6028250286713343,
+          "f1": 0.6778539365702534,
+          "roc_auc": 0.9162204604669627,
+          "average_precision": 0.8004709100124894,
+          "accuracy_std": 0.0024065243211832833,
+          "balanced_accuracy_std": 0.00511658516610106,
+          "precision_std": 0.006920355892303381,
+          "recall_std": 0.011240239748107025,
+          "f1_std": 0.007386500569439072,
+          "roc_auc_std": 0.004134514916909553,
+          "average_precision_std": 0.008884722950477836
+        },
+        {
+          "model": "logistic",
+          "accuracy": 0.8518093252659404,
+          "balanced_accuracy": 0.7650999027166933,
+          "precision": 0.733140392679014,
+          "recall": 0.5987575946096746,
+          "f1": 0.6591100208730313,
+          "roc_auc": 0.9059493156957604,
+          "average_precision": 0.7653547435446602,
+          "accuracy_std": 0.00418926063664938,
+          "balanced_accuracy_std": 0.00806329035444537,
+          "precision_std": 0.007566450147001083,
+          "recall_std": 0.015733526452339736,
+          "f1_std": 0.012126323245203753,
+          "roc_auc_std": 0.004553074064037544,
+          "average_precision_std": 0.009340883067616145
+        },
+        {
+          "model": "decision_tree",
+          "accuracy": 0.8535773438349098,
+          "balanced_accuracy": 0.7393746343784942,
+          "precision": 0.7977819905859327,
+          "recall": 0.5202880767349164,
+          "f1": 0.6297592878180452,
+          "roc_auc": 0.8942472025873938,
+          "average_precision": 0.7261183984937489,
+          "accuracy_std": 0.0020416910431199425,
+          "balanced_accuracy_std": 0.0034092395385073387,
+          "precision_std": 0.009499011347122612,
+          "recall_std": 0.00752739134894139,
+          "f1_std": 0.005640231134902117,
+          "roc_auc_std": 0.00263884498056785,
+          "average_precision_std": 0.006678453133484951
+        },
+        {
+          "model": "dummy",
+          "accuracy": 0.7606344813727484,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.23936551862725172,
+          "accuracy_std": 4.9624817287476056e-05,
+          "balanced_accuracy_std": 0.0,
+          "precision_std": 0.0,
+          "recall_std": 0.0,
+          "f1_std": 0.0,
+          "roc_auc_std": 0.0,
+          "average_precision_std": 4.962481728746551e-05
+        }
+      ],
+      "holdout": [
+        {
+          "model": "random_forest",
+          "accuracy": 0.8658261582615826,
+          "balanced_accuracy": 0.7811911448701483,
+          "precision": 0.7752145922746781,
+          "recall": 0.6188436830835118,
+          "f1": 0.6882591093117408,
+          "roc_auc": 0.9163340794267787,
+          "average_precision": 0.7990560380185345
+        },
+        {
+          "model": "dummy",
+          "accuracy": 0.760660106601066,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.239339893398934
+        }
+      ],
+      "limitations": [
+        "observational data",
+        "duplicate removal changes population",
+        "Adult uses sensitive demographic predictors; no fairness certification"
+      ]
+    },
+    "action": "report",
+    "rationale": "The evaluation results identify random_forest as the winning model with an accuracy of 0.8658 and ROC AUC of 0.9163 on the holdout set, outperforming the dummy baseline. Limitations such as observational data, duplicate removal, and potential demographic bias are noted without claiming causality."
+  }
+]

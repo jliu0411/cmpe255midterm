@@ -1,0 +1,8 @@
+{
+  "winner": "random_forest",
+  "sha256": {
+    "random_forest": "629cbe3069a392d3c54179ee8785ceb9a14b2eb4b7621deb596099e10520830c",
+    "dummy": "48145d4c9ca63840d38d40a26837ee5a9e4e285fb1260712c6144ae3a68153f8"
+  },
+  "metric": "f1"
+}

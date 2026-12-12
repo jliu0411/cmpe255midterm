@@ -1,0 +1,11 @@
+{
+  "row_disjoint": true,
+  "feature_disjoint": true,
+  "stratified": true,
+  "pipeline": true,
+  "baseline": true,
+  "approved_features": true,
+  "selection_training_only": true,
+  "holdout_not_evaluated": true,
+  "all_metrics": true
+}
